@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --gr-canvas: 255 255 255;
+    --gr-surface: 255 255 255;
+    --gr-paper: 250 249 245;
+    --gr-paper-hover: 244 242 236;
+    --gr-gold-wash: 254 246 212;
+    --gr-sand-border: 229 223 208;
+    --gr-ink: 20 20 19;
+    --gr-on-surface: 20 20 19;
+    --gr-on-surface-variant: 78 77 72;
+    --gr-muted: 111 109 102;
+    --gr-pass: 22 163 74;
+    --gr-pass-ink: 21 128 61;
+    --gr-pass-surface: 236 253 243;
+    --gr-warning: 217 119 6;
+    --gr-warning-ink: 180 83 9;
+    --gr-warning-surface: 254 246 212;
+    --gr-critical: 220 38 38;
+    --gr-critical-ink: 185 28 28;
+    --gr-critical-surface: 254 242 242;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --gr-canvas: 17 17 16;
+    --gr-surface: 27 26 23;
+    --gr-paper: 22 21 19;
+    --gr-paper-hover: 36 35 31;
+    --gr-gold-wash: 42 36 17;
+    --gr-sand-border: 58 56 50;
+    --gr-ink: 239 236 230;
+    --gr-on-surface: 239 236 230;
+    --gr-on-surface-variant: 184 179 169;
+    --gr-muted: 138 133 124;
+    --gr-pass: 76 195 138;
+    --gr-pass-ink: 134 239 172;
+    --gr-pass-surface: 19 41 29;
+    --gr-warning: 245 197 24;
+    --gr-warning-ink: 253 230 138;
+    --gr-warning-surface: 42 36 17;
+    --gr-critical: 229 72 77;
+    --gr-critical-ink: 252 165 165;
+    --gr-critical-surface: 46 22 23;
+  }
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-canvas text-light-on-surface font-body antialiased selection:bg-gold-wash selection:text-light-on-surface;
+  }
+
+  /* Custom architectural scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FAF9F5;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #E5DFD0;
+    border-radius: 9999px;
+    border: 2px solid #FAF9F5;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C9C1AD;
+  }
+
+  .dark ::-webkit-scrollbar-track {
+    background: #161513;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: #3A3832;
+    border: 2px solid #161513;
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: #524F47;
+  }
+
+  /* Ultra-thin architectural scrollbar for the left sidebar */
+  .sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  .sidebar-scroll:hover {
+    scrollbar-color: rgba(20, 20, 19, 0.14) transparent;
+  }
+  .dark .sidebar-scroll:hover {
+    scrollbar-color: rgba(239, 236, 230, 0.16) transparent;
+  }
+  .sidebar-scroll::-webkit-scrollbar {
+    width: 5px;
+  }
+  .sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 9999px;
+    border: none;
+  }
+  .sidebar-scroll:hover::-webkit-scrollbar-thumb {
+    background: rgba(20, 20, 19, 0.14);
+  }
+  .sidebar-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(20, 20, 19, 0.24);
+  }
+  .dark .sidebar-scroll:hover::-webkit-scrollbar-thumb {
+    background: rgba(239, 236, 230, 0.16);
+  }
+  .dark .sidebar-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(239, 236, 230, 0.28);
+  }
+}
+
+@layer utilities {
+  .pixelated {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  .dot-grid-backdrop {
+    background-image: radial-gradient(rgba(20, 20, 19, 0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .dark .dot-grid-backdrop {
+    background-image: radial-gradient(rgba(239, 236, 230, 0.07) 1px, transparent 1px);
+  }
+
+  .shadow-arch {
+    box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04), 0 10px 28px -12px rgba(20, 20, 19, 0.08);
+  }
+
+  .dark .shadow-arch {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 10px 28px -12px rgba(0, 0, 0, 0.65);
+  }
+
+  .shadow-arch-hover {
+    box-shadow: 0 2px 6px rgba(20, 20, 19, 0.06), 0 14px 32px -12px rgba(20, 20, 19, 0.12);
+  }
+
+  .dark .shadow-arch-hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55), 0 14px 32px -12px rgba(0, 0, 0, 0.78);
+  }
+
+  .btn-tactile-yellow {
+    @apply bg-brand-yellow hover:bg-brand-yellow-hover text-on-brand-yellow border border-obsidian-solid dark:border-[#090908] shadow-[0_2px_0_#141413] dark:shadow-[0_2px_0_#000000] active:translate-y-[1px] active:shadow-none transition-[background-color,transform,box-shadow] duration-state-change ease-state-change;
+  }
+}
+
+@keyframes gr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.gr-spinner {
+  animation: gr-spin 1.2s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Signature expanding circular theme transition (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Prevent element-level color transitions from fighting the View Transition snapshot */
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: none !important;
+}
